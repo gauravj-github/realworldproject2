@@ -2,6 +2,7 @@ import Firstsidebar from "../Firstsidebar/Firstsidebar";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { RotateCw } from "lucide-react";
+import Left from "../Firstsidebar/left";
 
 interface FormValues {
   ddoReg1: string;
@@ -29,40 +30,33 @@ const Step2 = () => {
     ddoReg3: "",
     ddoReg4: "",
     ddoReg5: "",
-    otherField1:"",
-    otherField2:"",
-    otherField3:""
-    
+    otherField1: "",
+    otherField2: "",
+    otherField3: "",
   };
 
-
   const fields = [
-  { name: "ddoReg1", label: "DDO Reg.No." },
-  { name: "ddoReg2", label: "DDO Code" },
-  { name: "ddoReg3", label: "DDO office" },
-  { name: "ddoReg4", label: "DDO department" },
-  { name: "ddoReg5", label: "DDO Ministry Name" },
+    { name: "ddoReg1", label: "DDO Reg.No." },
+    { name: "ddoReg2", label: "DDO Code" },
+    { name: "ddoReg3", label: "DDO Office" },
+    { name: "ddoReg4", label: "DDO Department" },
+    { name: "ddoReg5", label: "DDO Ministry Name" },
+  ];
 
-];
-const otherDetail =[
-   { name: "otherField1", label: "Authorized Contact Person’s Designation" },
-  { name: "otherField2", label: "PAO Reg No." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
-  { name: "otherField3", label: "Entity id." },
+  const otherDetail = [
+    { name: "otherField1", label: "Authorized Contact Person’s Designation" },
+    { name: "otherField2", label: "PAO Reg No." },
+    { name: "otherField3", label: "Entity ID" },
 
-]
+  ];
 
   return (
-    <div className="flex gap-2 px-2 relative">
+    <div className="flex flex-col md:flex-row  px-2  h-[676px] relative">
       <Firstsidebar />
-      <div className="w-full md:w-[75%] shadow-2xl p-5 bg-gray-50 h-[676px] overflow-y-auto">
-        <h1 className="font-bold text-2xl mb-6 ">DDO Modification Form</h1>
+      
+      <div className="w-full md:w-3/4 shadow-2xl p-5 bg-gray-50 flex flex-col  overflow-y-auto ">
+        <h1 className="font-bold text-2xl mb-6">DDO Modification Form</h1>
+        <span className="mb-5 font-bold">DDO Details</span>
 
         <Formik<FormValues>
           initialValues={initialValues}
@@ -73,63 +67,65 @@ const otherDetail =[
           }}
         >
           {({ isSubmitting, handleReset }) => (
-            <Form className="grid md:grid-cols-2 gap-4 w-full cursor-pointer">
-              {fields.map((field) => (
-  <div key={field.name} className="relative min-h-[60px] ">
-    <Field
-      type="text"
-      name={field.name}
-      placeholder={`Enten ${field.label}`}
-      className="peer w-full px-3 py-5 border border-black rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer"
-    />
-    <label
-      htmlFor={field.name}
-      className="absolute left-3 top-[-8px] bg-gray-50 text-sm px-1"
-    >
-      {field.label}
-    </label>
-    <ErrorMessage
-      name={field.name}
-      component="div"
-      className="text-red-500 text-sm mt-1"
-    />
-  </div>
-))}
+            <>
+              {/* Scrollable form fields */}
+              <Form className="flex-1  grid sm:grid-col-1 md:grid-cols-2 gap-8">
+                {fields.map((field) => (
+                  <div key={field.name} className="relative min-h-[60px]">
+                    <Field
+                      type="text"
+                      name={field.name}
+                      placeholder={`Enter ${field.label}`}
+                      className="peer w-full px-3 py-5 border border-black rounded-2xl focus:outline-none focus:ring-2 focus:ring-black placeholder:text-xl"
+                    />
+                    <label
+                      htmlFor={field.name}
+                      className="absolute left-3 top-[-8px] bg-gray-50 text-sm px-1"
+                    >
+                      {field.label}
+                    </label>
+                    <ErrorMessage
+                      name={field.name}
+                      component="div"
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+                ))}
 
+                <div className="col-span-1 md:col-span-2 mt-6 mb-30">
+                  <h2 className="text-lg font-semibold mb-5">Other Details</h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                    {otherDetail.map((field) => (
+                      <div key={field.name} className="relative min-h-[60px] ">
+                        <Field
+                          type="text"
+                          name={field.name}
+                          placeholder={`Enter ${field.label}`}
+                          className="peer w-full px-3 py-5 border border-black rounded-2xl focus:outline-none focus:ring-2 focus:ring-black placeholder:text-xl"
+                        />
+                        <label
+                          htmlFor={field.name}
+                          className="absolute left-3 top-[-8px] bg-gray-50 text-sm px-1"
+                        >
+                          {field.label}
+                        </label>
+                        <ErrorMessage
+                          name={field.name}
+                          component="div"
+                          className="text-red-500 text-sm mt-1"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Form>
 
-    <div className="col-span-2 mt-6">
-    <h2 className="text-lg font-semibold">Other Details</h2>
-    <div className="grid grid-cols-2 gap-4 mt-3">
-      {otherDetail.map((key) => (
-        <div key={key.name} className="relative min-h-[60px]">
-          <Field
-            type="text"
-            name={key.name}
-            placeholder={`Enter${key.name}`}
-            className="peer w-full px-3 py-5 border border-black rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer"
-          />
-          <label
-            htmlFor={key.name}
-            className="absolute left-3 top-[-8px] bg-gray-50 text-sm px-1"
-          >
-            {key.label}
-          </label>
-          <ErrorMessage
-            name={key.name}
-            component="div"
-            className="text-red-500 text-sm mt-1"
-          />
-        </div>
-      ))}
-    </div>
-  </div>
-
-              {/* Submit & Reset Buttons */}
-              <div className="flex absolute bottom-0 mt-4 gap-3 col-span-2  py-5 bg-white w-[71%]">
+              {/* Buttons */}
+              <div className="flex gap-3 mt-4 absolute bottom-3">
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="py-3 px-6 text-black rounded-full border flex items-center space-x-2"
+                  className="py-3 px-6 text-black rounded-full border flex items-center space-x-2 "
                 >
                   <RotateCw size={16} />
                   <span>Reset</span>
@@ -143,11 +139,11 @@ const otherDetail =[
                   {isSubmitting ? "Submitting..." : "Submit"}
                 </button>
               </div>
-            </Form>
+            </>
           )}
         </Formik>
-        
       </div>
+      <Left/>
     </div>
   );
 };
